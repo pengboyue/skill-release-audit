@@ -1,0 +1,29 @@
+{
+  "id": "skill-release-doctor",
+  "name": "Skill Release Doctor",
+  "version": "1.0.0",
+  "description": "Offline, read-only audit of AgentScope/QwenPaw Skill directories and zip packages. Checks SKILL.md metadata, documentation, release version consistency, secrets, risky Python calls, symlinks, archive paths, and size limits.",
+  "description_i18n": {
+    "zh-CN": "离线、只读的 AgentScope/QwenPaw Skill 发布检查工具：检查 SKILL.md 元数据、文档、版本与 CHANGELOG、敏感信息、危险 Python 调用、符号链接、zip 路径和大小限制。",
+    "en-US": "Offline, read-only release audit for AgentScope/QwenPaw Skill directories and zip packages."
+  },
+  "author": "pengboyue",
+  "entry": {
+    "backend": "plugin_entry.py"
+  },
+  "dependencies": [],
+  "qwenpaw_version": {
+    "min": "2.0.0",
+    "max": "2.3.0"
+  },
+  "meta": {
+    "tools": [
+      {
+        "name": "audit_skill_package",
+        "description": "Audit a local Skill directory or zip before publishing; returns text or JSON findings and never executes target code.",
+        "icon": "🩺",
+        "requires_config": false
+      }
+    ]
+  }
+}
