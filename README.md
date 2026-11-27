@@ -2,6 +2,9 @@
 
 AgentScope / QwenPaw Skill 发布前检查器。离线、只读、纯 Python 标准库，不执行被检查的脚本。
 
+- AgentScope Skill 页面：https://platform.agentscope.io/skills/01a21aa6-bfe7-79cd-b27e-a1092d71783b
+- 中文使用教程：https://platform.agentscope.io/community/articles/db3bb44e4aac89f8a7c88edb667d9813
+
 ## 解决的问题
 
 发布 Skill 时，最容易被退回或造成风险的情况包括：
@@ -78,8 +81,9 @@ findings 按严重级别、规则编号、路径稳定排序，方便 CI 和脚�
 
 ## 检查范围
 
-- 元数据：`SKILL.md`、frontmatter、名称格式、描述长度、平台字段提示。
+- 元数据：`SKILL.md`、frontmatter、名称格式、描述长度（20–1024 字符）、平台字段提示。
 - 文档：README、CHANGELOG、LICENSE、测试目录。
+- 版本一致性：`VERSION` 必须为语义化版本，且当前版本必须出现在 `CHANGELOG.md` 中。
 - 敏感信息：`.env`、私钥头、常见 Token、凭据赋值、密钥文件扩展名。
 - 代码风险：`eval`、`exec`、`compile`、shell、子进程、删除、网络模块、敏感目录引用。
 - 目录安全：符号链接、大文件、总大小。

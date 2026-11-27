@@ -15,6 +15,7 @@ from pathlib import Path, PurePosixPath
 from typing import Callable, Iterable
 
 SCHEMA_VERSION = "1.0"
+TOOL_VERSION = "1.1.0"
 MAX_TEXT_BYTES = 512 * 1024
 TEXT_SAMPLE_BYTES = 4096
 SKIP_DIRECTORIES = {
@@ -86,6 +87,8 @@ BINARY_EXTENSIONS = {
 SENSITIVE_EXTENSIONS = {".key", ".p12", ".pem", ".pfx"}
 SEVERITY_ORDER = {"error": 0, "warning": 1, "info": 2}
 SKILL_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,63}$")
+VERSION_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$")
+MAX_DESCRIPTION_CHARS = 1024
 SECRET_PATTERNS: tuple[tuple[str, str, re.Pattern[str]], ...] = (
     (
         "SEC002",
@@ -437,6 +440,13 @@ def _check_metadata(
         report.add("META002", "error", "SKILL.md", "frontmatter 缺少 description")
     elif len(description) < 20:
         report.add("META005", "warning", "SKILL.md", "description 少于 20 个字符")
+    if len(description) > MAX_DESCRIPTION_CHARS:
+        report.add(
+            "META007",
+            "warning",
+            "SKILL.md",
+            f"description 超过 {MAX_DESCRIPTION_CHARS} 个字符",
+        )
 
     missing = [
         field_name
@@ -462,8 +472,27 @@ def _check_docs(entries: dict[str, SourceEntry], report: AuditReport) -> None:
         report.add("DOC001", "warning", "README.md", "缺少 README.md")
     if "changelog.md" not in top_level:
         report.add("DOC002", "warning", "CHANGELOG.md", "缺少 CHANGELOG.md")
-    if "version" not in top_level:
+    version_entry = entries.get("VERSION")
+    if version_entry is None:
         report.add("DOC004", "warning", "VERSION", "缺少 VERSION 文件")
+    else:
+        version = version_entry.read_text().strip()
+        if not VERSION_RE.fullmatch(version):
+            report.add(
+                "DOC005",
+                "warning",
+                "VERSION",
+                "VERSION 必须使用语义化格式，例如 1.1.0",
+            )
+        else:
+            changelog_entry = entries.get("CHANGELOG.md")
+            if changelog_entry is not None and version not in changelog_entry.read_text():
+                report.add(
+                    "DOC006",
+                    "warning",
+                    "CHANGELOG.md",
+                    f"CHANGELOG.md 未记录当前版本 {version}",
+                )
     if not any(
         PurePosixPath(path).parts[:1] == ("tests",) and path.endswith(".py")
         for path in entries
@@ -663,7 +692,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--strict", action="store_true", help="warnings produce exit code 2")
     parser.add_argument("--max-file-mb", type=_positive_float, default=10)
     parser.add_argument("--max-total-mb", type=_positive_float, default=50)
-    parser.add_argument("--version", action="version", version="skill-release-audit 1.0.0")
+    parser.add_argument(
+        "--version", action="version", version=f"skill-release-audit {TOOL_VERSION}"
+    )
     return parser
 
 

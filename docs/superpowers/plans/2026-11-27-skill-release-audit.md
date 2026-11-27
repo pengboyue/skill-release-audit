@@ -173,6 +173,22 @@ class AuditReport:
 - [ ] Publish Chinese tutorial with real output and limitations.
 - [ ] Answer one relevant community question substantively; do not post low-value replies solely for points.
 
+## Task 9: v1.1.0 release consistency
+
+**Files:**
+- Modify: `scripts/audit_skill.py`
+- Modify: `tests/test_audit_skill.py`
+- Modify: `VERSION`
+- Modify: `CHANGELOG.md`
+- Modify: `README.md`
+
+- [x] Add `DOC005` semantic-version validation for `VERSION`.
+- [x] Add `DOC006` current-version check against `CHANGELOG.md`.
+- [x] Add `META007` description-length warning above 1024 characters.
+- [x] Add regression test that `TOOL_VERSION` matches `VERSION`.
+- [x] Update README with platform Skill and tutorial links.
+- [ ] Publish v1.1.0 GitHub Release and AgentScope Skill update.
+
 ## Self-Review
 
 - Spec coverage: each requirement in the design maps to Tasks 1–8.

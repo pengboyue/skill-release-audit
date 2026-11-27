@@ -78,6 +78,7 @@ python3 scripts/audit_skill.py path/to/my-skill.zip --max-file-mb 20
 | META004 | error | `name` 不符合 `^[a-z0-9][a-z0-9-]{1,63}$` |
 | META005 | warning | 描述短于 20 个字符 |
 | META006 | info | 缺少 `status`、`layer` 或 `schema_version`（平台元数据，按提示处理） |
+| META007 | warning | 描述超过 1024 个字符 |
 
 zip 输入的目录名取 zip 文件名去掉 `.zip`。
 
@@ -89,6 +90,8 @@ zip 输入的目录名取 zip 文件名去掉 `.zip`。
 | DOC002 | warning | 缺少 `CHANGELOG.md` |
 | DOC003 | warning | 缺少 `tests/` 或测试文件 |
 | DOC004 | warning | 缺少平台使用的 `VERSION` 文件 |
+| DOC005 | warning | `VERSION` 不符合语义化版本格式 |
+| DOC006 | warning | `CHANGELOG.md` 未记录 `VERSION` 中的当前版本 |
 | LIC001 | warning | 缺少 `LICENSE` 或 `LICENSE.md` |
 
 ### 4.3 敏感内容

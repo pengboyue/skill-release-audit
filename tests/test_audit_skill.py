@@ -166,6 +166,40 @@ class MetadataTests(unittest.TestCase):
         )
         self.assertEqual(report.status, "warning")
 
+    def test_invalid_version_is_warning(self) -> None:
+        skill = make_skill(self.root)
+        (skill / "VERSION").write_text("release-one\n", encoding="utf-8")
+
+        report = audit_skill.audit_target(skill)
+
+        self.assertIn("DOC005", codes(report))
+
+    def test_version_missing_from_changelog_is_warning(self) -> None:
+        skill = make_skill(self.root)
+        (skill / "VERSION").write_text("2.0.0\n", encoding="utf-8")
+
+        report = audit_skill.audit_target(skill)
+
+        self.assertIn("DOC006", codes(report))
+
+    def test_overlong_description_is_warning(self) -> None:
+        skill = make_skill(self.root)
+        long_description = "x" * 1025
+        (skill / "SKILL.md").write_text(
+            "---\n"
+            "name: sample-skill\n"
+            f"description: {long_description}\n"
+            "status: active\n"
+            "layer: 1\n"
+            "schema_version: 3.0\n"
+            "---\n# Sample\n",
+            encoding="utf-8",
+        )
+
+        report = audit_skill.audit_target(skill)
+
+        self.assertIn("META007", codes(report))
+
 
 class DirectorySecurityTests(unittest.TestCase):
     def setUp(self) -> None:
@@ -356,6 +390,11 @@ class SelfAuditTests(unittest.TestCase):
         report = audit_skill.audit_target(ROOT)
 
         self.assertEqual(report.status, "pass", report.to_dict())
+
+    def test_version_file_matches_cli_version(self) -> None:
+        version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+
+        self.assertEqual(version, audit_skill.TOOL_VERSION)
 
 
 if __name__ == "__main__":

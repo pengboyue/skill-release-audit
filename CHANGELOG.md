@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented in this file.
 
+## 1.1.0 - 2026-11-27
+
+### Added
+
+- VERSION semantic-version validation (`DOC005`).
+- Current-version presence check in `CHANGELOG.md` (`DOC006`).
+- Frontmatter description length warning above 1024 characters (`META007`).
+- Regression test ensuring the CLI version and `VERSION` file stay synchronized.
+
+### Changed
+
+- CLI `--version` now uses the shared `TOOL_VERSION` constant.
+
 ## 1.0.0 - 2026-11-27
 
 ### Added
